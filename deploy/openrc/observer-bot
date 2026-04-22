@@ -1,0 +1,21 @@
+#!/sbin/openrc-run
+# observer-bot — Alpine Linux / OpenRC
+# 一括設置: sudo sh deploy/openrc/install.sh（リポジトリルートから）
+# 環境変数: /etc/observer-bot.env（.env.example をコピーして編集）
+
+name=observer-bot
+description="Discord observer bot"
+
+command="/usr/local/libexec/observer-bot/run.sh"
+command_user="observer"
+supervisor=supervise-daemon
+pidfile="/run/${RC_SVCNAME}.pid"
+respawn_delay=5
+
+depend() {
+	need net
+}
+
+start_pre() {
+	checkpath --directory --owner observer --mode 0750 /opt/observer-bot
+}
